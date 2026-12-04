@@ -406,10 +406,12 @@
                 </div>
 
                 <div class="invalid-feedback d-block">
-                  Please select a payment method.
+                  <marquee behavior="scroll" direction="left">
+                    Please select your preferred payment method.
+                  </marquee>
                 </div>
 
-                <button type="submit" class="btn btn-success ms-auto">
+                <button type="submit" class="btn btn-success d-flex ms-auto">
                   Place Order
                 </button>
               </div>
@@ -430,7 +432,10 @@
                   placeholder="Enter coupon"
                 />
 
-                <button type="submit" class="btn btn-outline-success text-nowrap">
+                <button
+                  type="submit"
+                  class="btn btn-outline-success text-nowrap"
+                >
                   Apply
                 </button>
               </form>
