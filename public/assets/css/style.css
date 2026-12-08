@@ -6,3 +6,37 @@
 .checkout-title {
   font-family: "Courier New", monospace;
 }
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-runner {
+  position: relative;
+  border: 2px solid transparent !important;
+  background-image:
+    linear-gradient(var(--bs-card-bg, #ffffff), var(--bs-card-bg, #ffffff)),
+    conic-gradient(
+      from var(--angle),
+      #e5e7eb 0deg,
+      #e5e7eb 270deg,
+      #ff0000 300deg,
+      #000000 330deg,
+      #0055ff 355deg,
+      #e5e7eb 360deg
+    ) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  animation: run-rbb-border 3s linear infinite;
+}
+
+@keyframes run-rbb-border {
+  0% {
+    --angle: 0deg;
+  }
+  100% {
+    --angle: 360deg;
+  }
+}
