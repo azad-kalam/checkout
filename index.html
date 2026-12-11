@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Shipping Address</title>
 
     <!-- Bootstrap 5 CSS -->
     <link
@@ -24,25 +25,30 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="public/assets/css/style.css" />
-
-    <title>Shipping Address</title>
   </head>
 
   <body>
     <div class="container-fluid">
       <div class="text-center p-4">
-        <h1>CHECKOUT</h1>
+        <h1 class="h3">CHECKOUT</h1>
       </div>
 
       <div class="row">
         <div class="col-12 col-lg-9">
-          <form method="POST" action="" class="needs-validation" novalidate>
+          <form
+            id="checkoutForm"
+            method="POST"
+            class="needs-validation"
+            novalidate
+          >
             <div class="row">
+              <!-- Shipping Address Column -->
               <div class="col-12 col-md-7">
                 <h2 class="h4 fw-bold text-center mb-3 checkout-title">
                   Shipping Address
                 </h2>
 
+                <!-- Name -->
                 <div class="position-relative mb-4">
                   <label
                     for="name"
@@ -50,7 +56,6 @@
                   >
                     Name <span class="text-danger">*</span>
                   </label>
-
                   <input
                     type="text"
                     name="name"
@@ -61,10 +66,10 @@
                     maxlength="100"
                     required
                   />
-
                   <div class="invalid-feedback">Please enter your name.</div>
                 </div>
 
+                <!-- Phone -->
                 <div class="position-relative mb-4">
                   <label
                     for="phone"
@@ -72,7 +77,6 @@
                   >
                     Phone <span class="text-danger">*</span>
                   </label>
-
                   <input
                     type="tel"
                     name="phone"
@@ -84,12 +88,12 @@
                     maxlength="20"
                     required
                   />
-
                   <div class="invalid-feedback">
                     Please enter a valid phone number.
                   </div>
                 </div>
 
+                <!-- Country & Division -->
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <div class="position-relative mb-4">
@@ -97,10 +101,8 @@
                         for="country"
                         class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                       >
-                        Country
-                        <span class="text-danger">*</span>
+                        Country <span class="text-danger">*</span>
                       </label>
-
                       <select
                         name="country"
                         id="country"
@@ -111,12 +113,9 @@
                         <option value="" selected disabled hidden>
                           Select country
                         </option>
-
                         <option value="BD">Bangladesh</option>
-
                         <option value="IN">India</option>
                       </select>
-
                       <div class="invalid-feedback">
                         Please select your country.
                       </div>
@@ -129,10 +128,8 @@
                         for="division"
                         class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                       >
-                        Division
-                        <span class="text-danger">*</span>
+                        Division <span class="text-danger">*</span>
                       </label>
-
                       <select
                         name="division"
                         id="division"
@@ -144,7 +141,6 @@
                           Select division
                         </option>
                       </select>
-
                       <div class="invalid-feedback">
                         Please select your division.
                       </div>
@@ -152,6 +148,7 @@
                   </div>
                 </div>
 
+                <!-- District & Thana -->
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <div class="position-relative mb-4">
@@ -159,10 +156,8 @@
                         for="district"
                         class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                       >
-                        District
-                        <span class="text-danger">*</span>
+                        District <span class="text-danger">*</span>
                       </label>
-
                       <select
                         name="district"
                         id="district"
@@ -173,7 +168,6 @@
                           Select district
                         </option>
                       </select>
-
                       <div class="invalid-feedback">
                         Please select your district.
                       </div>
@@ -186,10 +180,8 @@
                         for="thana"
                         class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                       >
-                        Thana
-                        <span class="text-danger">*</span>
+                        Thana <span class="text-danger">*</span>
                       </label>
-
                       <select
                         name="thana"
                         id="thana"
@@ -200,7 +192,6 @@
                           Select thana
                         </option>
                       </select>
-
                       <div class="invalid-feedback">
                         Please select your thana / upazila.
                       </div>
@@ -208,18 +199,31 @@
                   </div>
                 </div>
 
+                <!-- Area & Post Code -->
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
-                    <label for="area" class="form-label">Area *</label>
-                    <select
-                      name="area"
-                      id="area"
-                      class="form-select"
-                      disabled
-                      required
-                    >
-                      <option value="">Select Area</option>
-                    </select>
+                    <div class="position-relative mb-4">
+                      <label
+                        for="area"
+                        class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
+                      >
+                        Area <span class="text-danger">*</span>
+                      </label>
+                      <select
+                        name="area"
+                        id="area"
+                        class="form-select p-2"
+                        disabled
+                        required
+                      >
+                        <option value="" selected disabled hidden>
+                          Select area
+                        </option>
+                      </select>
+                      <div class="invalid-feedback">
+                        Please select your area.
+                      </div>
+                    </div>
                   </div>
 
                   <div class="col-12 col-md-6">
@@ -228,20 +232,17 @@
                         for="postal_code"
                         class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                       >
-                        Post Code
-                        <span class="text-danger">*</span>
+                        Post Code <span class="text-danger">*</span>
                       </label>
-
                       <input
                         type="text"
                         name="postal_code"
                         id="postal_code"
-                        class="form-control"
+                        class="form-control p-2"
                         readonly
                         required
                         placeholder="Postal Code"
                       />
-
                       <div class="invalid-feedback">
                         Please enter your postal code.
                       </div>
@@ -249,15 +250,14 @@
                   </div>
                 </div>
 
-                <div class="position-relative mb-0">
+                <!-- Street Address -->
+                <div class="position-relative mb-4 mb-md-0">
                   <label
                     for="street_address"
                     class="position-absolute top-0 start-0 translate-middle-y ms-3 px-2 bg-white small fw-bold z-1"
                   >
-                    Street Address
-                    <span class="text-danger">*</span>
+                    Street Address <span class="text-danger">*</span>
                   </label>
-
                   <input
                     type="text"
                     name="street_address"
@@ -268,13 +268,13 @@
                     maxlength="255"
                     required
                   />
-
                   <div class="invalid-feedback">
                     Please enter your street address.
                   </div>
                 </div>
               </div>
 
+              <!-- Payment Method Column -->
               <div class="col-12 col-md-5">
                 <h2 class="h4 fw-bold text-center mb-3 checkout-title">
                   Payment Method
@@ -294,13 +294,11 @@
                         value="bkash"
                         required
                       />
-
                       <label class="form-check-label ms-2" for="bkash">
                         bKash
                       </label>
                     </div>
-
-                    <span class="badge bg-danger fs-6"> bKash </span>
+                    <span class="badge bg-danger fs-6">bKash</span>
                   </div>
                 </div>
 
@@ -317,13 +315,11 @@
                         id="nagad"
                         value="nagad"
                       />
-
                       <label class="form-check-label ms-2" for="nagad">
                         Nagad
                       </label>
                     </div>
-
-                    <span class="badge bg-warning text-dark fs-6"> Nagad </span>
+                    <span class="badge bg-warning text-dark fs-6">Nagad</span>
                   </div>
                 </div>
 
@@ -340,13 +336,11 @@
                         id="rocket"
                         value="rocket"
                       />
-
                       <label class="form-check-label ms-2" for="rocket">
                         Rocket
                       </label>
                     </div>
-
-                    <span class="badge bg-primary fs-6"> Rocket </span>
+                    <span class="badge bg-primary fs-6">Rocket</span>
                   </div>
                 </div>
 
@@ -363,13 +357,11 @@
                         id="bank"
                         value="bank"
                       />
-
                       <label class="form-check-label ms-2" for="bank">
                         Bank Transfer
                       </label>
                     </div>
-
-                    <span class="badge bg-secondary fs-6"> Bank </span>
+                    <span class="badge bg-secondary fs-6">Bank</span>
                   </div>
                 </div>
 
@@ -386,21 +378,19 @@
                         id="stripe"
                         value="stripe"
                       />
-
                       <label class="form-check-label ms-2" for="stripe">
                         Stripe
                       </label>
                     </div>
-
                     <div>
-                      <span class="badge bg-primary"> VISA </span>
-
-                      <span class="badge bg-dark"> Mastercard </span>
+                      <span class="badge bg-primary">VISA</span>
+                      <span class="badge bg-dark">Mastercard</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="border p-2 mb-0">
+                <!-- Cash on Delivery -->
+                <div class="border p-2 mb-1">
                   <div
                     class="form-check d-flex justify-content-between align-items-center"
                   >
@@ -412,23 +402,23 @@
                         id="cash"
                         value="cash"
                       />
-
                       <label class="form-check-label ms-2" for="cash">
                         Cash on Delivery
                       </label>
                     </div>
-
-                    <span class="badge bg-success fs-6"> Cash </span>
+                    <span class="badge bg-success fs-6">Cash</span>
                   </div>
                 </div>
 
-                <div class="invalid-feedback d-block">
-                  <marquee behavior="scroll" direction="left">
-                    Please select your preferred payment method.
-                  </marquee>
+                <!-- Valid HTML5 Feedback -->
+                <div id="paymentFeedback" class="text-danger small mt-1 d-none">
+                  Please select your preferred payment method.
                 </div>
 
-                <button type="submit" class="btn btn-success d-flex ms-auto">
+                <button
+                  type="submit"
+                  class="btn btn-outline-success d-flex ms-auto mt-3"
+                >
                   Place Order
                 </button>
               </div>
@@ -436,18 +426,19 @@
           </form>
         </div>
 
-        <div class="col-12 col-lg-3">
+        <!-- Order Summary Column -->
+        <div class="col-12 col-lg-3 mt-4 mt-lg-0">
           <div class="card p-2 border-runner">
             <div class="d-flex mb-3">
-              <form action="" class="d-flex gap-1 w-100">
+              <form method="POST" class="d-flex gap-1 w-100">
                 <input
                   type="text"
                   class="form-control"
                   name="coupon_code"
                   id="coupon_code"
+                  aria-label="Coupon code"
                   placeholder="Enter coupon"
                 />
-
                 <button
                   type="submit"
                   class="btn btn-outline-success text-nowrap"
@@ -456,13 +447,14 @@
                 </button>
               </form>
             </div>
+
             <h2 class="h5 fw-bold mb-3 text-center bg-dark text-white p-2">
               ORDER SUMMARY
             </h2>
 
             <div class="d-flex justify-content-between mb-2">
               <span>Subtotal</span>
-              <span>৳0.000</span>
+              <span>৳0.00</span>
             </div>
 
             <div class="d-flex justify-content-between mb-2">
@@ -479,13 +471,13 @@
 
             <div class="d-flex justify-content-between fw-bold mb-2">
               <span>Total</span>
-              <span>৳0,00</span>
+              <span>৳0.00</span>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label text-warning"
-                >Choose shipping charge for delivery</label
-              >
+            <div class="mb-2">
+              <p class="form-label text-warning mb-2">
+                Choose shipping charge for delivery
+              </p>
 
               <div
                 class="d-flex justify-content-between align-items-center mb-2"
@@ -496,30 +488,30 @@
                     type="radio"
                     name="shipping_charge"
                     id="inside_dhaka"
+                    form="checkoutForm"
                     value="0"
                     checked
                   />
-                  <small class="form-check-label" for="inside_dhaka">
+                  <label class="form-check-label small" for="inside_dhaka">
                     Shipping Charge (Inside Dhaka)
-                  </small>
+                  </label>
                 </div>
                 <span>৳0.00</span>
               </div>
 
-              <div
-                class="d-flex justify-content-between align-items-center mb-2"
-              >
+              <div class="d-flex justify-content-between align-items-center">
                 <div class="form-check">
                   <input
                     class="form-check-input border border-1 border-danger"
                     type="radio"
                     name="shipping_charge"
                     id="outside_dhaka"
+                    form="checkoutForm"
                     value="0"
                   />
-                  <small class="form-check-label" for="outside_dhaka">
+                  <label class="form-check-label small" for="outside_dhaka">
                     Shipping Charge (Outside Dhaka)
-                  </small>
+                  </label>
                 </div>
                 <span>৳0.00</span>
               </div>
@@ -531,15 +523,49 @@
             </div>
 
             <hr class="my-1" />
+
             <div class="d-flex justify-content-between fw-bold mb-2">
               <span>Grand Total</span>
-              <span>৳0,00</span>
+              <span>৳0.00</span>
             </div>
           </div>
         </div>
       </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (() => {
+        "use strict";
+        const form = document.getElementById("checkoutForm");
+        const paymentRadios = form.querySelectorAll(
+          'input[name="payment_method"]',
+        );
+        const paymentFeedback = document.getElementById("paymentFeedback");
+
+        const togglePaymentFeedback = () => {
+          const isChecked = Array.from(paymentRadios).some((r) => r.checked);
+          paymentFeedback.classList.toggle("d-none", isChecked);
+        };
+
+        paymentRadios.forEach((radio) =>
+          radio.addEventListener("change", togglePaymentFeedback),
+        );
+
+        form.addEventListener(
+          "submit",
+          (event) => {
+            togglePaymentFeedback();
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add("was-validated");
+          },
+          false,
+        );
+      })();
+    </script>
     <script src="public/assets/js/index.js"></script>
   </body>
 </html>
